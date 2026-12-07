@@ -1,6 +1,4 @@
-from upstash_redis import Redis
+import redis.asyncio as redis
+from app.core.config import settings
 
-redis = Redis(url="https://thorough-crayfish-196334.upstash.io", token="gQAAAAAAAv7uAAIgcDE3MGI2MjQzZmFkNzg0MGNhODhjZmRiMDgzOGNlZTkxYQ")
-
-redis.set("foo", "bar")
-value = redis.get("foo")
+redis_client = redis.from_url(settings.REDIS_URL, decode_responses=True)
