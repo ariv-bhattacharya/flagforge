@@ -1,8 +1,6 @@
-import redis.asyncio as aioredis
-from app.core.config import settings
+from upstash_redis import Redis
 
-redis_client = aioredis.from_url(settings.REDIS_URL, decode_responses=True)
+redis = Redis(url="https://thorough-crayfish-196334.upstash.io", token="gQAAAAAAAv7uAAIgcDE3MGI2MjQzZmFkNzg0MGNhODhjZmRiMDgzOGNlZTkxYQ")
 
-
-async def get_redis() -> aioredis.Redis:
-    return redis_client
+redis.set("foo", "bar")
+value = redis.get("foo")
